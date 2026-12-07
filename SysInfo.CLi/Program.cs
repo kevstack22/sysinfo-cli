@@ -1,10 +1,14 @@
-﻿namespace SysInfo.CLi
+using SysInfo.CLi.Output;
+using SysInfo.CLi.SystemInfo;
+
+namespace SysInfo.CLi
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            SystemInfoSnapshot snapshot = SystemInfoProvider.GetSnapshot();
+            ConsoleOutput.Write(snapshot);
         }
     }
 }
